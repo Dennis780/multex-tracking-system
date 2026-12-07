@@ -15,7 +15,7 @@ export function Wordmark({ light }: { light?: boolean }) {
     <div className="flex items-center gap-2.5">
       <LogoMark />
       <div className="leading-none">
-        <div className={`font-display text-xl font-bold tracking-tight ${light ? 'text-white' : 'text-navy-900'}`}>{AGENCY.name}</div>
+        <div className={`max-w-[220px] font-display text-xl font-bold tracking-tight ${light ? 'text-white' : 'text-navy-900'}`}>{AGENCY.name}</div>
         <div className={`mt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] ${light ? 'text-slate-400' : 'text-slate-500'}`}>Clearing &amp; Forwarding</div>
       </div>
     </div>

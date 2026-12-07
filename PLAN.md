@@ -10,7 +10,7 @@ The product is being delivered in small, self-contained milestones. Milestone 1 
 
 Every screen is built and interactive against realistic stub data (`src/data/fixtures.ts`), held in an in-session store (`src/data/store.tsx`) that resets on reload.
 
-- Closed sign-in (no public sign-up), restricted-access notice, Forgot Password view, one-time Initial Administrator Setup (shown only when no users exist), `/reset-password` page
+- Closed sign-in (no public sign-up), restricted-access notice, one-time Initial Administrator Setup (shown only when no users exist), `/reset-password` page
 - Change Password modal in the header for all roles
 - Role-aware navigation and route guards for Administrator, Officer and Client
 - `/dashboard` — KPI cards, All Dispatches table with search, colour-coded balances, audit indicator, Print/Edit/Delete actions; By URA Entry Number grouped view with dispatch progress

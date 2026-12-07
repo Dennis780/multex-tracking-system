@@ -1,8 +1,8 @@
 export const AGENCY = {
-  name: 'FuelClear UG',
-  legalName: 'FuelClear Uganda Clearing & Forwarding Agency',
+  name: 'MULTEX TRACKING SYSTEM',
+  legalName: 'MULTEX INVESTMENTS LTD Clearing & Forwarding Agency',
   tagline: 'Licensed Customs Clearing & Forwarding Agent',
-  address: 'Plot 14, Port Bell Road, Luzira · P.O. Box 7702, Kampala, Uganda',
+  address: 'Rashid Khamis RD· P.O. Box 26728, Kampala, Uganda',
   contact: '+256 414 000 000 · operations@fuelclear.ug',
   uraLicence: 'URA C&F Licence No. CF/2026/0147',
 }

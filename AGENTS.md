@@ -27,7 +27,7 @@ src/
 
 ## Conventions
 
-- Screens read and write only through `useData()` / `useAuth()`; never import fixtures in pages (Login's preview-account list is the one exception and should be removed with real auth).
+- Screens read and write only through `useData()` / `useAuth()`; never import fixtures in pages.
 - Keep the store's method signatures when swapping to the API so pages don't change.
 - Numbers: `font-mono tabular-nums`; format with `lib/format.ts` (`litres`, `num`, `dateTime`).
 - Print: wrap chrome in `print:hidden`; print-only headers use `hidden print:block`. A4 page rules are in `index.css`.
