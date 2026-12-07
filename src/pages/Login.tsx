@@ -3,7 +3,6 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Lock, MailCheck, ShieldAlert, UserCog } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
 import { useData } from '../data/store'
-import { fixturePasswords } from '../data/fixtures'
 import { Button, Field, Input } from '../components/ui'
 import { PasswordFields, validatePassword } from '../components/ChangePasswordModal'
 import { AuthLayout } from './AuthLayout'
@@ -26,7 +25,6 @@ export default function Login() {
 
 function SignIn({ onForgot }: { onForgot: () => void }) {
   const { signIn } = useAuth()
-  const { users } = useData()
   const nav = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -46,10 +44,6 @@ function SignIn({ onForgot }: { onForgot: () => void }) {
       setBusy(false)
     }
   }
-
-  const demo = Object.keys(fixturePasswords)
-    .map((em) => users.find((u) => u.email === em))
-    .filter(Boolean)
 
   return (
     <>
@@ -71,23 +65,6 @@ function SignIn({ onForgot }: { onForgot: () => void }) {
       <div className="mt-6 flex gap-2.5 rounded-md border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
         <ShieldAlert className="mt-0.5 size-4 shrink-0 text-fuel-600" />
         Access is restricted to authorized personnel and registered clients. Contact your Administrator for login credentials.
-      </div>
-
-      <div className="mt-8 border-t border-dashed border-slate-200 pt-5">
-        <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">Preview accounts</div>
-        <div className="mt-2 grid gap-1.5">
-          {demo.map((u) => (
-            <button
-              key={u!.id}
-              type="button"
-              onClick={() => { setEmail(u!.email); setPassword(fixturePasswords[u!.email]) }}
-              className="flex items-center justify-between rounded-md border border-slate-200 px-3 py-2 text-left text-xs transition hover:border-navy-600 hover:bg-slate-50"
-            >
-              <span><span className="font-semibold text-navy-900">{u!.full_name}</span> <span className="text-slate-500">· {u!.email}</span></span>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-fuel-600">{u!.role}</span>
-            </button>
-          ))}
-        </div>
       </div>
     </>
   )
