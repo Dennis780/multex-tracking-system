@@ -1,4 +1,4 @@
-# FuelClear UG — Product Roadmap
+# Multex Tracking System — Product Roadmap
 
 Fuel clearing & forwarding console for a Ugandan customs agency: URA entry volumes, tanker dispatch, compartment calibration, driver details and exit notes. **Volumes and logistics only** — no billing, pricing, currency, invoices or RECTS seal numbers anywhere in the product.
 
