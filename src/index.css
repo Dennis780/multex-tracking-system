@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-navy-950: #08111d;
+  --color-navy-900: #0d1a2b;
+  --color-navy-800: #142640;
+  --color-navy-700: #1d3456;
+  --color-navy-600: #2b4a74;
+  --color-fuel-300: #ffd17a;
+  --color-fuel-400: #fbb93b;
+  --color-fuel-500: #f5a524;
+  --color-fuel-600: #d9870b;
+  --color-paper: #eef1f5;
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-pop: pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    @apply bg-paper text-slate-800 font-sans;
+  }
+  ::selection { background: var(--color-fuel-300); color: var(--color-navy-900); }
+  input[type='number'] { font-variant-numeric: tabular-nums; }
+}
+
+/* Hazard stripe used as a quiet brand accent */
+.hazard {
+  background-image: repeating-linear-gradient(-45deg, var(--color-fuel-500) 0 10px, var(--color-navy-900) 10px 20px);
+}
+
+/* Fine engineering grid for the sign-in panel */
+.blueprint {
+  background-color: var(--color-navy-900);
+  background-image:
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.tbl th { @apply px-3 py-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 whitespace-nowrap; }
+.tbl td { @apply px-3 py-3 align-top text-sm; }
+.tbl tbody tr { @apply border-t border-slate-100; }
+.tbl tbody tr:hover { @apply bg-slate-50/70; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: white !important; }
+  .tbl td, .tbl th { padding: 4px 6px !important; font-size: 10px !important; }
+  .print-avoid-break { break-inside: avoid; }
+}
